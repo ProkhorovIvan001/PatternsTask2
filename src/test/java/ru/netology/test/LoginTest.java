@@ -16,7 +16,7 @@ public class LoginTest {
     @BeforeEach
     void setUp() {
         Configuration.browser = "chrome";
-        Configuration.headless = false;
+        Configuration.headless = true;
     }
 
     @AfterEach
