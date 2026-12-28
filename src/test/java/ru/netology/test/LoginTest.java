@@ -1,8 +1,5 @@
 package ru.netology.test;
 
-import com.codeborne.selenide.Configuration;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ru.netology.api.ApiHelper;
 import ru.netology.data.DataGenerator;
@@ -12,17 +9,6 @@ import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.*;
 
 public class LoginTest {
-
-    @BeforeEach
-    void setUp() {
-        Configuration.browser = "chrome";
-        Configuration.headless = true;
-    }
-
-    @AfterEach
-    void tearDown() {
-        closeWebDriver();
-    }
 
     @Test
     void shouldLoginWithValidUser() {
@@ -42,11 +28,12 @@ public class LoginTest {
     void shouldNotLoginWithWrongPassword() {
         DataGenerator.UserInfo user = DataGenerator.Registration.generateUser("ru");
         ApiHelper.createUser(user);
+        String wrongPassword = DataGenerator.Registration.generateWrongPassword();
 
         open("http://localhost:9999");
 
         $("[data-test-id='login'] input").setValue(user.getLogin());
-        $("[data-test-id='password'] input").setValue("wrong-password");
+        $("[data-test-id='password'] input").setValue(wrongPassword);
         $("[data-test-id='action-login']").click();
 
         $("[data-test-id='error-notification']")
@@ -58,10 +45,11 @@ public class LoginTest {
     void shouldNotLoginWithWrongLogin() {
         DataGenerator.UserInfo user = DataGenerator.Registration.generateUser("ru");
         ApiHelper.createUser(user);
+        String wrongLogin = DataGenerator.Registration.generateWrongLogin();
 
         open("http://localhost:9999");
 
-        $("[data-test-id='login'] input").setValue("wrong-login");
+        $("[data-test-id='login'] input").setValue(wrongLogin);
         $("[data-test-id='password'] input").setValue(user.getPassword());
         $("[data-test-id='action-login']").click();
 

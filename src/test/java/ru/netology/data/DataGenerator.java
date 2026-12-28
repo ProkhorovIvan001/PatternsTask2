@@ -30,5 +30,15 @@ public class DataGenerator {
         public static UserInfo generateUser(String locale) {
             return generateUser(locale, "active");
         }
+
+        public static String generateWrongPassword() {
+            Faker faker = new Faker(new Locale("ru"));
+            return faker.internet().password();
+        }
+
+        public static String generateWrongLogin() {
+            Faker faker = new Faker(new Locale("ru"));
+            return faker.name().username();
+        }
     }
 }
